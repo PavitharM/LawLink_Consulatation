@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Scale, Send, RotateCcw, ArrowRight, Info } from 'lucide-react';
+import { Scale, Send, RotateCcw, ArrowRight, Info, X } from 'lucide-react';
 import { AuthContext } from '../contexts/AuthContext';
 import {
   DISCLAIMER, GREETING, FALLBACK, topics, findQuestion, matchQuestion, relatedQuestions,
@@ -17,8 +17,11 @@ const welcome = () => [msg('bot', { text: [GREETING], chips: 'topics' })];
  * Chat-style assistant that answers predefined questions about Sri Lankan law.
  * Everything runs in the browser: answers come from data/legalFaq.js, and typed
  * questions are matched to the closest predefined one by keyword.
+ *
+ * Pass `onClose` to show a close button (when shown in a dialog) and `className`
+ * to override the default height.
  */
-const LegalChatbot = () => {
+const LegalChatbot = ({ onClose, className = 'h-[560px]' }) => {
   const { role } = useContext(AuthContext);
   const [messages, setMessages] = useState(welcome);
   const [typing, setTyping] = useState(false);
@@ -80,14 +83,14 @@ const LegalChatbot = () => {
     'text-left px-md py-sm rounded-xl border text-body-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed';
 
   return (
-    <div className="bg-white rounded-2xl border border-outline-variant shadow-2xl shadow-black/5 flex flex-col h-[560px] overflow-hidden">
+    <div className={`bg-white rounded-2xl border border-outline-variant shadow-2xl shadow-black/5 flex flex-col overflow-hidden ${className}`}>
       {/* Header */}
       <div className="flex items-center gap-md px-lg py-md bg-primary text-on-primary">
         <div className="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
           <Scale size={20} className="text-gold-400" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-body-md font-semibold leading-tight">LawLink Assistant</p>
+          <p id="legal-assistant-title" className="text-body-md font-semibold leading-tight">LawLink Assistant</p>
           <p className="text-label-sm text-white/60 flex items-center gap-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Instant answers on Sri Lankan law
           </p>
@@ -101,6 +104,17 @@ const LegalChatbot = () => {
         >
           <RotateCcw size={18} />
         </button>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-sm rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Close assistant"
+            title="Close"
+          >
+            <X size={20} />
+          </button>
+        )}
       </div>
 
       {/* Conversation */}

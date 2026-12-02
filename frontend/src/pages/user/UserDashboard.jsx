@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FileText, PlusCircle, Scale, Bell, Clock, CheckCircle, AlertTriangle, ArrowRight, User, Loader2, Phone, Inbox } from 'lucide-react';
+import { FileText, PlusCircle, Scale, Bell, Clock, CheckCircle, AlertTriangle, ArrowRight, User, Loader2, Phone, Inbox, MessageCircleQuestionMark } from 'lucide-react';
 import { getComplaints } from '../../services/complaint.service';
 import { getMe } from '../../services/user.service';
 import { triggerEmergencyAlert } from '../../services/notification.service';
@@ -10,6 +10,7 @@ import { StatusBadge } from '../../components/ui/Badge';
 import { caseRef } from '../../components/ui/status';
 import EmptyState from '../../components/ui/EmptyState';
 import { PageSkeleton } from '../../components/ui/Skeleton';
+import LegalChatbot from '../../components/LegalChatbot';
 
 const UserDashboard = () => {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ const UserDashboard = () => {
   const [showEmergencyModal, setShowEmergencyModal] = useState(false);
   const [isSendingEmergency, setIsSendingEmergency] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [chatOpen, setChatOpen] = useState(false);
   const { unreadCount } = useNotifications();
   const toast = useToast();
 
@@ -39,6 +41,14 @@ const UserDashboard = () => {
     };
     fetchData();
   }, []);
+
+  // Close the assistant dialog with Escape.
+  useEffect(() => {
+    if (!chatOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setChatOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [chatOpen]);
 
   const activeCases = complaints.filter(c => c.status !== 'RESOLVED' && c.status !== 'CLOSED').length;
   const inReview = complaints.filter(c => c.status === 'IN_REVIEW').length;
@@ -85,6 +95,24 @@ const UserDashboard = () => {
           </Link>
         ))}
       </div>
+
+      {/* Legal Q&A assistant */}
+      <button
+        type="button"
+        onClick={() => setChatOpen(true)}
+        className="group w-full flex items-center gap-md text-left p-lg mb-xl rounded-xl bg-gold-50 border border-gold-200 shadow-card hover:shadow-card-hover hover:border-gold-300 transition-all"
+      >
+        <div className="w-11 h-11 rounded-full bg-white border border-gold-200 flex items-center justify-center shrink-0">
+          <MessageCircleQuestionMark size={20} className="text-gold-600" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-body-md font-semibold text-on-surface">Ask a legal question</p>
+          <p className="text-body-sm text-on-surface-variant">Instant answers on family, land, employment, police and consumer law in Sri Lanka.</p>
+        </div>
+        <span className="hidden sm:inline-flex items-center gap-xs text-body-sm font-semibold text-gold-700">
+          Open assistant <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+        </span>
+      </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-xl">
         {/* Recent Complaints */}
@@ -173,6 +201,21 @@ const UserDashboard = () => {
           </div>
         </div>
       </div>
+
+      {/* Legal assistant dialog */}
+      {chatOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-md bg-black/50 backdrop-blur-sm animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-assistant-title"
+          onClick={(e) => { if (e.target === e.currentTarget) setChatOpen(false); }}
+        >
+          <div className="w-full max-w-xl animate-pop-in">
+            <LegalChatbot onClose={() => setChatOpen(false)} className="h-[min(640px,85vh)]" />
+          </div>
+        </div>
+      )}
 
       {/* Emergency Modal */}
       {showEmergencyModal && (
