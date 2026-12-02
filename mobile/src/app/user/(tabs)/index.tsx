@@ -5,6 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import { getComplaints, getMe, triggerEmergencyAlert } from '@/api/services';
 import { useNotifications } from '@/context/NotificationContext';
 import { ComplaintRow } from '@/components/shared';
+import { AskLegalCard, LegalChatbot } from '@/components/LegalChatbot';
 import { Banner, Button, Card, Empty, IconButton, IconName, InfoRow, Loader, PageHeader, Screen, SectionTitle, Sheet, Stat, StatGrid } from '@/components/ui';
 import { colors, space, type as t } from '@/theme';
 
@@ -16,6 +17,7 @@ export default function UserDashboard() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [showEmergency, setShowEmergency] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -106,6 +108,8 @@ export default function UserDashboard() {
         <Stat label="Unread" value={unreadCount} icon="bell" tone="info" hint="Notifications" onPress={() => router.push('/user/notifications')} />
       </StatGrid>
 
+      <AskLegalCard onPress={() => setChatOpen(true)} />
+
       <SectionTitle title="Recent Complaints" action="View all" onAction={() => router.push('/user/complaints')} />
       {complaints.length === 0 ? (
         <Card>
@@ -182,6 +186,8 @@ export default function UserDashboard() {
         <InfoRow label="Phone" value={profile?.phone || 'N/A'} />
         <InfoRow label="City" value={profile?.city || 'N/A'} last />
       </Sheet>
+
+      <LegalChatbot visible={chatOpen} onClose={() => setChatOpen(false)} />
     </Screen>
   );
 }

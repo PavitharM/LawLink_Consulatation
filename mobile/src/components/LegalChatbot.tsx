@@ -239,6 +239,27 @@ export function AskLegalButton({ onPress }: { onPress: () => void }) {
   );
 }
 
+/** Card that opens the assistant; shown on the client dashboard. */
+export function AskLegalCard({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel="Ask a legal question"
+      style={({ pressed }) => [styles.askCard, pressed && { opacity: 0.85, transform: [{ scale: 0.98 }] }]}
+    >
+      <View style={styles.askCardIcon}>
+        <Feather name="message-circle" size={18} color={colors.gold} />
+      </View>
+      <View style={styles.flex}>
+        <Text style={styles.askCardTitle}>Ask a legal question</Text>
+        <Text style={styles.askCardSub}>Instant answers on family, land, employment and more</Text>
+      </View>
+      <Feather name="chevron-right" size={16} color={colors.textDim} />
+    </Pressable>
+  );
+}
+
 const BotAvatar = () => (
   <View style={styles.botAvatar}>
     <MaterialCommunityIcons name="scale-balance" size={14} color={colors.goldText} />
@@ -403,4 +424,27 @@ const styles = StyleSheet.create({
     marginTop: space.xl,
   },
   askText: { fontFamily: fonts.medium, fontSize: 14, color: colors.text },
+  askCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    padding: space.lg,
+    borderRadius: 14,
+    backgroundColor: colors.paper,
+    borderWidth: 1,
+    borderColor: colors.goldBorder,
+    marginTop: space.lg,
+  },
+  askCardIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.goldBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  askCardTitle: { fontFamily: fonts.medium, fontSize: 15, color: colors.text },
+  askCardSub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: colors.textMuted, marginTop: 2 },
 });
