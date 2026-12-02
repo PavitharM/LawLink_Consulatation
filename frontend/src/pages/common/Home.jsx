@@ -1,7 +1,8 @@
 import { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Scale, Shield, Users, BookOpen, ArrowRight, Star, MapPin, Menu, X, UserPlus, FileText, Package, BadgeCheck, CheckCircle2, MessageSquare, LayoutDashboard } from 'lucide-react';
+import { Scale, Shield, Users, BookOpen, ArrowRight, Star, MapPin, Menu, X, UserPlus, FileText, Package, BadgeCheck, CheckCircle2, MessageSquare, LayoutDashboard, MessageCircleQuestionMark } from 'lucide-react';
 import { AuthContext } from '../../contexts/AuthContext';
+import LegalChatbot from '../../components/LegalChatbot';
 
 const features = [
   { icon: <Shield size={32} className="text-primary" />, title: 'Verified Lawyers', desc: 'Every lawyer on LawLink is Bar Council verified and background-checked for your safety.' },
@@ -38,6 +39,7 @@ const Home = () => {
           </Link>
           <div className="hidden md:flex items-center gap-xl">
             <a href="#features" className="text-body-md text-on-surface-variant hover:text-primary transition-colors no-underline">Features</a>
+            <a href="#assistant" className="text-body-md text-on-surface-variant hover:text-primary transition-colors no-underline">Ask a Question</a>
             <a href="#lawyers" className="text-body-md text-on-surface-variant hover:text-primary transition-colors no-underline">Lawyers</a>
             <a href="#testimonials" className="text-body-md text-on-surface-variant hover:text-primary transition-colors no-underline">Reviews</a>
           </div>
@@ -64,7 +66,7 @@ const Home = () => {
         </div>
         {mobileMenu && (
           <div className="md:hidden bg-white border-t border-surface-container-high px-lg py-md space-y-xs animate-fade-in">
-            {[['#features', 'Features'], ['#lawyers', 'Lawyers'], ['#testimonials', 'Reviews']].map(([href, label]) => (
+            {[['#features', 'Features'], ['#assistant', 'Ask a Question'], ['#lawyers', 'Lawyers'], ['#testimonials', 'Reviews']].map(([href, label]) => (
               <a key={href} href={href} onClick={() => setMobileMenu(false)} className="block px-md py-sm rounded-lg text-body-md text-on-surface-variant hover:bg-surface-container no-underline">{label}</a>
             ))}
             <div className="pt-sm mt-sm border-t border-surface-container-high space-y-sm">
@@ -112,6 +114,9 @@ const Home = () => {
                 </Link>
               )}
             </div>
+            <a href="#assistant" className="inline-flex items-center gap-sm mt-lg text-body-md text-on-surface-variant hover:text-on-surface no-underline">
+              <MessageCircleQuestionMark size={18} className="text-gold-600" /> Have a quick legal question? Ask our assistant
+            </a>
           </div>
 
           {/* Product preview */}
@@ -219,8 +224,31 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Legal Q&A assistant */}
+      <section id="assistant" className="py-3xl px-lg bg-surface-container-low scroll-mt-16">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.25fr] gap-2xl items-center">
+          <div>
+            <div className="inline-flex items-center gap-sm bg-gold-50 border border-gold-200 text-gold-800 rounded-full px-md py-xs mb-lg text-body-sm">
+              <MessageCircleQuestionMark size={14} /> Free legal Q&amp;A
+            </div>
+            <h2 className="text-headline-lg text-on-surface mb-md">Have a legal question?</h2>
+            <p className="text-body-lg text-on-surface-variant leading-relaxed mb-lg">
+              Get instant, plain-language answers to common questions about Sri Lankan law, from divorce and land deeds to EPF, arrests and consumer rights. No account needed.
+            </p>
+            <ul className="space-y-sm mb-xl">
+              {['Family, property, employment, criminal and consumer law', 'Answers that cite the relevant Sri Lankan Acts', 'One tap to reach a verified lawyer when you need one'].map((item) => (
+                <li key={item} className="flex items-start gap-sm text-body-md text-on-surface">
+                  <CheckCircle2 size={18} className="text-gold-600 shrink-0 mt-0.5" /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <LegalChatbot />
+        </div>
+      </section>
+
       {/* Featured Lawyers */}
-      <section id="lawyers" className="py-3xl px-lg bg-surface-container-low">
+      <section id="lawyers" className="py-3xl px-lg bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-2xl">
             <h2 className="text-headline-lg text-on-surface">Featured Lawyers</h2>
@@ -263,14 +291,14 @@ const Home = () => {
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="py-3xl px-lg bg-white">
+      <section id="testimonials" className="py-3xl px-lg bg-surface-container-low">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-2xl">
             <h2 className="text-headline-lg text-on-surface">What Our Users Say</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
             {testimonials.map((t, i) => (
-              <div key={i} className="bg-surface-container-low rounded-2xl p-xl border border-surface-container-high">
+              <div key={i} className="bg-white rounded-2xl p-xl border border-surface-container-high">
                 <div className="flex gap-xs mb-md">
                   {Array.from({ length: t.rating }).map((_, j) => (
                     <Star key={j} size={16} className="text-yellow-500" fill="currentColor" />
