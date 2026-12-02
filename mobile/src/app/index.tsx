@@ -5,15 +5,17 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { homeForRole, useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui';
+import { AskLegalButton, LegalChatbot } from '@/components/LegalChatbot';
 import { colors, fonts, space, type as t } from '@/theme';
 
-/** Get Started — logo on white, champagne action panel with Register / Login. */
+/** Get Started — logo on white, a legal Q&A assistant, and a champagne action panel with Register / Login. */
 export default function GetStarted() {
   const { role } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [logo] = useState(() => new Animated.Value(0));
   const [panel] = useState(() => new Animated.Value(0));
+  const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
     Animated.stagger(180, [
@@ -50,6 +52,7 @@ export default function GetStarted() {
           </Text>
           <View style={styles.rule} />
           <Text style={styles.tagline}>Verified lawyers · Secure cases · One app</Text>
+          <AskLegalButton onPress={() => setChatOpen(true)} />
         </Animated.View>
       </View>
 
@@ -75,6 +78,8 @@ export default function GetStarted() {
           <Text style={{ color: colors.onWhite }}>Privacy Policy</Text>.
         </Text>
       </Animated.View>
+
+      <LegalChatbot visible={chatOpen} onClose={() => setChatOpen(false)} />
     </View>
   );
 }
